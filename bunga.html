@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunga Mawar Aesthetic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: #fff;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+        }
+        
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #e0e0e0;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+        
+        .title h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .title p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+        }
+        
+        .garden {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .rose {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 8s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
+            z-index: 2;
+        }
+        
+        .rose-center {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #702963 0%, #4a0e44 70%);
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(112, 41, 99, 0.8);
+        }
+        
+        .petal-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate 20s linear infinite;
+        }
+        
+        .petal {
+            position: absolute;
+            border-radius: 50%;
+            transform-origin: center;
+            opacity: 0.9;
+            transition: all 0.5s ease;
+        }
+        
+        .stem {
+            position: absolute;
+            width: 8px;
+            height: 120px;
+            background: linear-gradient(to bottom, #2d5a27, #1e3f1b);
+            top: 110px;
+            border-radius: 4px;
+            z-index: 1;
+            box-shadow: 0 0 8px rgba(46, 139, 87, 0.4);
+        }
+        
+        .leaf {
+            position: absolute;
+            z-index: 1;
+            border-radius: 50%;
+            background: linear-gradient(to right, #2d5a27, #1e3f1b);
+            box-shadow: 0 0 5px rgba(46, 139, 87, 0.3);
+            transform: rotate(-45deg);
+        }
+        
+        .controls {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 105, 180, 0.2);
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #702963, #ff69b4);
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ff69b4;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+        }
+        
+        .slider-value {
+            width: 40px;
+            text-align: center;
+            margin-left: 10px;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+        
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: 0 0 8px rgba(255, 105, 180, 0.5);
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 105, 180, 0.7);
+            border-radius: 50%;
+            animation: float-particle 20s linear infinite;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            text-align: center;
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            max-width: 500px;
+        }
+        
+        .moon {
+            position: fixed;
+            top: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #f5f5f5 0%, #d9d9d9 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px #f5f5f5;
+            z-index: 1;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(calc(-100px + 200px * var(--x))) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .title h1 {
+                font-size: 2rem;
+            }
+            
+            .garden {
+                height: 400px;
+                transform: scale(0.8);
+            }
+            
+            .controls {
+                padding: 15px;
+            }
+            
+            .moon {
+                top: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <h1>Mawar astetic untuk ka alsa yang CANTIKKK, baik hati, dan tidak sombong🤍</h1>
+            <p></p>
+        </div>
+        
+        <div class="garden" id="garden">
+            <!-- Mawar akan di-generate oleh JavaScript -->
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="rose-count">Lebih banyak  <span class="slider-value" id="rose-count-value">5</span></label>
+                <div class="slider-container">
+                    <input type="range" min="1" max="15" value="5" class="slider" id="rose-count">
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>Warna Mawar:</label>
+                <div class="color-picker">
+                    <div class="color-option" style="background: linear-gradient(to bottom, #ff69b4, #702963);" data-color="pink"></div>
+                    <div class="color-option" style="background: linear-gradient(to bottom, #ff0000, #8b0000);" data-color="red"></div>
+                    <div class="color-option" style="background: linear-gradient(to bottom, #ffffff, #d3d3d3);" data-color="white"></div>
+                    <div class="color-option" style="background: linear-gradient(to bottom, #800080, #4b0082);" data-color="purple"></div>
+                    <div class="color-option" style="background: linear-gradient(to bottom, #ffd700, #daa520);" data-color="gold"></div>
+                    <div class="color-option" style="background: linear-gradient(to bottom, #00ced1, #008b8b);" data-color="blue"></div>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label for="animation-speed">Kecepatan Animasi: <span class="slider-value" id="speed-value">5</span></label>
+                <div class="slider-container">
+                    <input type="range" min="1" max="10" value="5" class="slider" id="animation-speed">
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <p>Klik pada mawar untuk melihat efek interaktif! | Arahkan kursor untuk melihat detail</p>
+        </div>
+    </div>
+    
+    <div class="moon"></div>
+    <div class="particles" id="particles"></div>
+    <div class="stars" id="stars"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const garden = document.getElementById('garden');
+            const roseCountSlider = document.getElementById('rose-count');
+            const roseCountValue = document.getElementById('rose-count-value');
+            const animationSpeedSlider = document.getElementById('animation-speed');
+            const speedValue = document.getElementById('speed-value');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const particlesContainer = document.getElementById('particles');
+            const starsContainer = document.getElementById('stars');
+            
+            let roseColors = ['#ff69b4', '#702963'];
+            let currentRoseCount = 5;
+            let animationSpeed = 5;
+            
+            // Fungsi untuk membuat bintang
+            function createStars() {
+                for (let i = 0; i < 100; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    
+                    const size = Math.random() * 3;
+                    const posX = Math.random() * 100;
+                    const posY = Math.random() * 100;
+                    const delay = Math.random() * 5;
+                    
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.left = `${posX}vw`;
+                    star.style.top = `${posY}vh`;
+                    star.style.animationDelay = `${delay}s`;
+                    
+                    starsContainer.appendChild(star);
+                }
+            }
+            
+            // Fungsi untuk membuat mawar
+            function createRose(x, y, color, size, index) {
+                const rose = document.createElement('div');
+                rose.className = 'rose';
+                rose.style.left = `${x}px`;
+                rose.style.top = `${y}px`;
+                rose.style.animationDuration = `${8/animationSpeed}s`;
+                rose.style.animationDelay = `${index * 0.5}s`;
+                
+                // Buat pusat mawar
+                const center = document.createElement('div');
+                center.className = 'rose-center';
+                rose.appendChild(center);
+                
+                // Buat lapisan kelopak
+                for (let l = 0; l < 5; l++) {
+                    const layer = document.createElement('div');
+                    layer.className = 'petal-layer';
+                    layer.style.animationDuration = `${20 + l * 5}s`;
+                    
+                    const petalsCount = 8 + l * 2;
+                    const layerSize = size * (0.6 + l * 0.1);
+                    
+                    for (let i = 0; i < petalsCount; i++) {
+                        const petal = document.createElement('div');
+                        petal.className = 'petal';
+                        
+                        const rotation = (360 / petalsCount) * i;
+                        const petalWidth = layerSize * 0.5;
+                        const petalHeight = layerSize * 0.7;
+                        
+                        petal.style.width = `${petalWidth}px`;
+                        petal.style.height = `${petalHeight}px`;
+                        petal.style.background = `linear-gradient(to bottom, ${color[0]}, ${color[1]})`;
+                        petal.style.transform = `rotate(${rotation}deg) translateY(-${layerSize/2}px)`;
+                        petal.style.boxShadow = `0 0 5px ${color[1]}`;
+                        
+                        layer.appendChild(petal);
+                    }
+                    
+                    rose.appendChild(layer);
+                }
+                
+                // Buat batang
+                const stem = document.createElement('div');
+                stem.className = 'stem';
+                rose.appendChild(stem);
+                
+                // Buat daun
+                for (let i = 0; i < 2; i++) {
+                    const leaf = document.createElement('div');
+                    leaf.className = 'leaf';
+                    
+                    const leafSize = size * 0.3;
+                    leaf.style.width = `${leafSize}px`;
+                    leaf.style.height = `${leafSize * 0.6}px`;
+                    leaf.style.left = `${50 - (i * 20)}%`;
+                    leaf.style.top = `${80 + (i * 20)}px`;
+                    
+                    rose.appendChild(leaf);
+                }
+                
+                // Efek interaktif
+                rose.addEventListener('mouseenter', function() {
+                    this.style.filter = 'drop-shadow(0 0 8px rgba(255, 105, 180, 0.8))';
+                    this.style.transform = 'scale(1.1)';
+                });
+                
+                rose.addEventListener('mouseleave', function() {
+                    this.style.filter = 'drop-shadow(0 0 5px rgba(255, 105, 180, 0.5))';
+                    this.style.transform = 'scale(1)';
+                });
+                
+                rose.addEventListener('click', function(e) {
+                    // Buat efek partikel saat diklik
+                    for (let i = 0; i < 20; i++) {
+                        const particle = document.createElement('div');
+                        particle.style.position = 'absolute';
+                        particle.style.width = '5px';
+                        particle.style.height = '5px';
+                        particle.style.background = `radial-gradient(circle, ${color[0]}, ${color[1]})`;
+                        particle.style.borderRadius = '50%';
+                        particle.style.left = `${e.offsetX}px`;
+                        particle.style.top = `${e.offsetY}px`;
+                        particle.style.animation = `float-particle ${2/animationSpeed}s ease-out forwards`;
+                        
+                        this.appendChild(particle);
+                        
+                        // Hapus setelah animasi selesai
+                        setTimeout(() => {
+                            particle.remove();
+                        }, 2000);
+                    }
+                });
+                
+                return rose;
+            }
+            
+            // Fungsi untuk membuat taman mawar
+            function createGarden() {
+                // Hapus mawar yang ada
+                garden.innerHTML = '';
+                
+                for (let i = 0; i < currentRoseCount; i++) {
+                    // Tentukan posisi acak di dalam area taman
+                    const x = 100 + Math.random() * (garden.offsetWidth - 200);
+                    const y = 100 + Math.random() * (garden.offsetHeight - 200);
+                    const size = 80 + Math.random() * 40;
+                    
+                    const rose = createRose(x, y, roseColors, size, i);
+                    garden.appendChild(rose);
+                }
+            }
+            
+            // Fungsi untuk membuat partikel
+            function createParticles() {
+                for (let i = 0; i < 30; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    // Properti acak untuk partikel
+                    const size = Math.random() * 3 + 2;
+                    const posX = Math.random() * 100;
+                    const delay = Math.random() * 20;
+                    
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${posX}vw`;
+                    particle.style.animationDelay = `${delay}s`;
+                    particle.style.setProperty('--x', Math.random());
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            // Event listener untuk slider jumlah mawar
+            roseCountSlider.addEventListener('input', function() {
+                currentRoseCount = parseInt(this.value);
+                roseCountValue.textContent = currentRoseCount;
+                createGarden();
+            });
+            
+            // Event listener untuk slider kecepatan animasi
+            animationSpeedSlider.addEventListener('input', function() {
+                animationSpeed = parseInt(this.value);
+                speedValue.textContent = animationSpeed;
+                createGarden();
+            });
+            
+            // Event listener untuk pemilih warna
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const color = this.getAttribute('data-color');
+                    
+                    // Tentukan warna berdasarkan pilihan
+                    switch(color) {
+                        case 'pink':
+                            roseColors = ['#ff69b4', '#702963'];
+                            break;
+                        case 'red':
+                            roseColors = ['#ff0000', '#8b0000'];
+                            break;
+                        case 'white':
+                            roseColors = ['#ffffff', '#d3d3d3'];
+                            break;
+                        case 'purple':
+                            roseColors = ['#800080', '#4b0082'];
+                            break;
+                        case 'gold':
+                            roseColors = ['#ffd700', '#daa520'];
+                            break;
+                        case 'blue':
+                            roseColors = ['#00ced1', '#008b8b'];
+                            break;
+                    }
+                    
+                    createGarden();
+                });
+            });
+            
+            // Inisialisasi
+            createGarden();
+            createParticles();
+            createStars();
+        });
+    </script>
+</body>
+</html>
